@@ -1,0 +1,97 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-26 21:05+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: src/splent_io/splent_feature_lab_vscode/templates/lab_vscode/connect.html:8
+msgid ""
+"Your own VS Code, working on this machine: files, terminal, debugger and "
+"extensions, with the GPU. You sign in with your GitHub account, and the "
+"connection goes through Microsoft's tunnel service."
+msgstr ""
+
+#: src/splent_io/splent_feature_lab_vscode/templates/lab_vscode/connect.html:13
+msgid "Open in VS Code"
+msgstr ""
+
+#: src/splent_io/splent_feature_lab_vscode/templates/lab_vscode/connect.html:16
+msgid "Getting VS Code ready on the machine…"
+msgstr ""
+
+#: src/splent_io/splent_feature_lab_vscode/templates/lab_vscode/connect.html:18
+#, python-format
+msgid "Sign in with GitHub: open %(link)s and enter this code."
+msgstr ""
+
+#: src/splent_io/splent_feature_lab_vscode/templates/lab_vscode/connect.html:22
+#, python-format
+msgid ""
+"Ready. In VS Code, with the Remote - Tunnels extension, open the Remote "
+"Explorer and connect to %(name)s. Or open it in your browser:"
+msgstr ""
+
+#: src/splent_io/splent_feature_lab_vscode/templates/lab_vscode/connect.html:27
+msgid "Close VS Code"
+msgstr ""
+
+#: src/splent_io/splent_feature_lab_vscode/templates/lab_vscode/connect.html:29
+msgid "Only notebooks"
+msgstr ""
+
+#: src/splent_io/splent_feature_lab_vscode/templates/lab_vscode/connect.html:31
+msgid ""
+"Your notebooks open in VS Code on your computer and run on this machine. "
+"Step by step:"
+msgstr ""
+
+#: src/splent_io/splent_feature_lab_vscode/templates/lab_vscode/connect.html:33
+#, python-format
+msgid ""
+"Install the %(name)s extension, the one by Microsoft: in VS Code, click "
+"Extensions in the left bar (the icon of four squares), search for Jupyter"
+" and click Install. Only the first time."
+msgstr ""
+
+#: src/splent_io/splent_feature_lab_vscode/templates/lab_vscode/connect.html:34
+msgid ""
+"Open a notebook: double-click an .ipynb file of yours, or make a new one "
+"with File → New File… → Jupyter Notebook."
+msgstr ""
+
+#: src/splent_io/splent_feature_lab_vscode/templates/lab_vscode/connect.html:35
+#, python-format
+msgid ""
+"Click %(button)s, at the top right of the notebook. If a kernel name is "
+"there instead, click that name and then Select Another Kernel…."
+msgstr ""
+
+#: src/splent_io/splent_feature_lab_vscode/templates/lab_vscode/connect.html:36
+#, python-format
+msgid ""
+"Choose %(option)s, paste the address below (the Copy button copies it) "
+"and press Enter. If it asks anything else, such as a name for the server,"
+" press Enter again."
+msgstr ""
+
+#: src/splent_io/splent_feature_lab_vscode/templates/lab_vscode/connect.html:37
+#, python-format
+msgid ""
+"Choose the %(kernel)s kernel. Done: every cell you run now runs on this "
+"machine. To check it, run a cell with %(cmd)s: it shows the machine's "
+"GPU."
+msgstr ""
+

@@ -1,0 +1,66 @@
+<style nonce="{{ csp_nonce() }}">
+.lv-steps { padding-left: 1.25rem; margin-bottom: .75rem; }
+.lv-steps li { margin-bottom: .3rem; }
+</style>
+<div id="vscode" data-lv-vscode data-state="{{ tunnel.state }}">
+  {% if tunnels %}
+  {% set vs = tunnel.state %}
+  <p class="small text-muted">{{ _('Your own VS Code, working on this machine: files, terminal, debugger and extensions, with the GPU. You sign in with your GitHub account, and the connection goes through Microsoft\'s tunnel service.') }}</p>
+  <div data-when="off failed"{% if vs not in ('off', 'failed') %} hidden{% endif %}>
+    <p class="small text-danger" data-when="failed" data-lv-error{% if vs != 'failed' %} hidden{% endif %}>{{ tunnel.detail if vs == 'failed' }}</p>
+    <form method="POST" action="{{ url_for('lab_vscode.vscode', reservation_id=reservation.id) }}" class="m-0">
+      {{ action_form.csrf_token }}
+      <button type="submit" class="btn btn-primary{% if not console_ready %} disabled{% endif %}" data-lv-open>{{ _('Open in VS Code') }}</button>
+    </form>
+  </div>
+  <p data-when="starting"{% if vs != 'starting' %} hidden{% endif %}>{{ _('Getting VS Code ready on the machine…') }}</p>
+  <div data-when="login"{% if vs != 'login' %} hidden{% endif %}>
+    <p>{{ _('Sign in with GitHub: open %(link)s and enter this code.', link='<a href="https://github.com/login/device" target="_blank" rel="noopener">github.com/login/device</a>'|safe) }}</p>
+    <p class="fs-4"><code data-lv-code>{{ tunnel.detail if vs == 'login' }}</code></p>
+  </div>
+  <div data-when="ready"{% if vs != 'ready' %} hidden{% endif %}>
+    <p>{{ _('Ready. In VS Code, with the Remote - Tunnels extension, open the Remote Explorer and connect to %(name)s. Or open it in your browser:', name=name) }} <a data-lv-link href="{{ tunnel.detail if vs == 'ready' else '#' }}" target="_blank" rel="noopener">vscode.dev</a></p>
+  </div>
+  <form method="POST" action="{{ url_for('lab_vscode.vscode', reservation_id=reservation.id) }}" class="m-0" data-when="starting login ready"{% if vs not in ('starting', 'login', 'ready') %} hidden{% endif %}>
+    {{ action_form.csrf_token }}
+    <input type="hidden" name="close" value="1">
+    <button type="submit" class="btn btn-outline-secondary btn-sm">{{ _('Close VS Code') }}</button>
+  </form>
+  <p class="small text-muted mt-3 mb-1"><b>{{ _('Only notebooks') }}</b></p>
+  {% endif %}
+  <p class="small text-muted mb-1">{{ _('Your notebooks open in VS Code on your computer and run on this machine. Step by step:') }}</p>
+  <ol class="small text-muted lv-steps">
+    <li>{{ _('Install the %(name)s extension, the one by Microsoft: in VS Code, click Extensions in the left bar (the icon of four squares), search for Jupyter and click Install. Only the first time.', name='<b>Jupyter</b>'|safe) }}</li>
+    <li>{{ _('Open a notebook: double-click an .ipynb file of yours, or make a new one with File → New File… → Jupyter Notebook.') }}</li>
+    <li>{{ _('Click %(button)s, at the top right of the notebook. If a kernel name is there instead, click that name and then Select Another Kernel….', button='<b>Select Kernel</b>'|safe) }}</li>
+    <li>{{ _('Choose %(option)s, paste the address below (the Copy button copies it) and press Enter. If it asks anything else, such as a name for the server, press Enter again.', option='<b>Existing Jupyter Server…</b>'|safe) }}</li>
+    <li>{{ _('Choose the %(kernel)s kernel. Done: every cell you run now runs on this machine. To check it, run a cell with %(cmd)s: it shows the machine\'s GPU.', kernel='<b>Python 3</b>'|safe, cmd='<code>!nvidia-smi</code>'|safe) }}</li>
+  </ol>
+</div>
+{% if tunnels %}
+<script nonce="{{ csp_nonce() }}">
+(function () {
+  var box = document.querySelector('[data-lv-vscode]');
+  if (!box) return;
+  // lab_sessions sends the session's state each time its page reads it.
+  document.addEventListener('lab-session-state', function (event) {
+    var s = event.detail || {};
+    var open = box.querySelector('[data-lv-open]');
+    if (open) open.classList.toggle('disabled', s.console !== 'ready');
+    var t = (s.helpers || {}).vscode;
+    if (!t) return;
+    box.dataset.state = t.state;
+    box.querySelectorAll('[data-when]').forEach(function (el) {
+      el.hidden = el.dataset.when.split(' ').indexOf(t.state) < 0;
+    });
+    var detail = t.detail || '';
+    var code = box.querySelector('[data-lv-code]');
+    if (code) code.textContent = t.state === 'login' ? detail : '';
+    var link = box.querySelector('[data-lv-link]');
+    if (link) link.href = t.state === 'ready' && detail.indexOf('https://vscode.dev/') === 0 ? detail : '#';
+    var error = box.querySelector('[data-lv-error]');
+    if (error) error.textContent = t.state === 'failed' ? detail : '';
+  });
+})();
+</script>
+{% endif %}

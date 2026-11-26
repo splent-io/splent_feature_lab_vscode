@@ -1,27 +1,3 @@
-"""
-Template hooks for splent_feature_lab_vscode.
-
-Register hooks here to inject HTML into the product's layout slots.
-Only register layout.scripts if this feature has compiled frontend assets.
-
-Examples:
-
-    from splent_framework.hooks.template_hooks import register_template_hook
-    from flask import render_template, url_for
-
-    # Inject a sidebar fragment
-    def my_sidebar():
-        return render_template("hooks/sidebar_items.html")
-
-    register_template_hook("layout.authenticated_sidebar", my_sidebar)
-
-    # Inject the compiled JS bundle (only if assets/dist/ exists)
-    def lab_vscode_scripts():
-        return (
-            '<script src="'
-            + url_for("lab_vscode.assets", subfolder="dist", filename="splent_feature_lab_vscode.bundle.js")
-            + '"></script>'
-        )
-
-    register_template_hook("layout.scripts", lab_vscode_scripts)
-"""
+"""lab_vscode's template hooks are registered in __init__.py: its card
+goes in lab_sessions' slot lab_sessions.session.connect (connect_card in
+services.py)."""

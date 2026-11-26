@@ -1,25 +1,12 @@
+"""lab_vscode configuration.
+
+LAB_VSCODE_TUNNELS (declared in [tool.splent.config_schema], bound at
+runtime: the settings panel may change it): whether owners may open their
+sessions in desktop VS Code. On by default, since a product selects this
+feature to have it; turning it off closes the tunnels that are open. The
+steps for VS Code's Jupyter extension stay either way.
 """
-lab_vscode feature configuration.
-
-Reads this feature's environment variables into Flask app.config, which is
-what templates and services see.
-
-Every variable read here belongs under [tool.splent.config] in
-pyproject.toml as well, with the same default. That block is how a product
-learns the knob exists and what happens if it leaves it alone, and the two
-disagreeing means behaviour depends on whether product:env --merge has run.
-
-To regenerate from source code: splent feature:inject-config splent_feature_lab_vscode
-"""
-
-# Used once the feature reads environment variables below.
-import os  # noqa: F401
 
 
 def inject_config(app):
-    app.config.update(
-        {
-            # Add your feature's env vars here, e.g.:
-            # "LAB_VSCODE_PATH": os.getenv("LAB_VSCODE_PATH", "lab_vscode"),
-        }
-    )
+    app.config.update({})

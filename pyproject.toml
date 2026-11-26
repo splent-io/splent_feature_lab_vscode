@@ -39,23 +39,38 @@ exclude = ["*.tests", "*.tests.*"]
 cli_version = "1.71.1"
 
 [tool.splent.contract]
-description = "lab_vscode feature"
+description = "A lab session opened in its owner's desktop VS Code, through a VS Code tunnel the machine's agent runs in the lab, and the steps for VS Code's Jupyter extension"
+archetype = "full"
 
 [tool.splent.contract.provides]
-routes = ["/lab_vscode"]
+routes     = ["/sessions/<int:reservation_id>/vscode"]
 blueprints = ["lab_vscode_bp"]
-models = []
-commands = []
+models     = ["LabTunnel"]
+commands   = []
+hooks      = []
+services   = ["LabVscodeService"]
+signals    = []
+translations = ["es"]
+docker     = []
 
 [tool.splent.contract.requires]
-features = []
-env_vars = []
+features = ["auth", "lab_sessions", "reservations"]
+env_vars = ["LAB_VSCODE_TUNNELS"]
+signals  = []
 
 [tool.splent.contract.extensible]
-services = []
-templates = []
-models = []
-hooks = []
-routes = false
+services  = ["LabVscodeService"]
+templates = ["lab_vscode/connect.html"]
+models    = ["LabTunnel"]
+hooks     = []
+routes    = true
 
 [tool.splent.config]
+# Whether owners may open their sessions in desktop VS Code (a VS Code tunnel
+# run in the lab, reached through Microsoft's tunnel service with the
+# owner's GitHub account, outside the portal's gateway). On: a product
+# selects this feature to have it; an administrator may turn it off.
+LAB_VSCODE_TUNNELS = true
+
+[tool.splent.config_schema]
+LAB_VSCODE_TUNNELS = { type = "bool", bind = "runtime", label = "Open sessions in desktop VS Code", help = "Lets each session's owner run a VS Code tunnel in their lab and reach it from their own VS Code, signing in with GitHub. The connection goes through Microsoft's tunnel service, not through the portal's gateway. Turning it off closes the tunnels that are open." }
