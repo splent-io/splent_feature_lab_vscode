@@ -12,7 +12,6 @@ it off the owner's account.
 import re
 from datetime import datetime
 
-from flask import render_template
 from splent_framework.db import db
 from splent_framework.params import param
 from splent_framework.services.BaseService import BaseService
@@ -70,14 +69,14 @@ def wanted(r):
     for, None when there is none or tunnels are off."""
     if not tunnels_allowed():
         return None
-    return ask_of(db.session.get(LabTunnel, r.id))
+    return ask_of(LabTunnelRepository().get_by_id(r.id))
 
 
 def record(reservation_id: int, said: dict) -> None:
     """For lab_sessions: what the agent says of a session's tunnel, taken
     only when it is about this very ask (a report from before a new one
     says nothing of it). lab_sessions commits."""
-    row = db.session.get(LabTunnel, reservation_id)
+    row = LabTunnelRepository().get_by_id(reservation_id)
     if row is None:
         return
     state = said.get("state")
@@ -90,7 +89,7 @@ def record(reservation_id: int, said: dict) -> None:
 def state(r) -> dict:
     """For the session page: "off" (not asked, or tunnels off), else what
     the agent last said, "starting" until it says something."""
-    row = db.session.get(LabTunnel, r.id)
+    row = LabTunnelRepository().get_by_id(r.id)
     if row is None or not tunnels_allowed():
         return {"state": "off", "detail": ""}
     fresh = (
@@ -102,23 +101,6 @@ def state(r) -> dict:
     return {"state": "starting", "detail": ""}
 
 
-def connect_card(reservation, session_state):
-    """lab_sessions.session.connect: the VS Code part of the session page's
-    «From your computer»."""
-    from splent_io.splent_feature_reservations.forms import ActionForm
-
-    helpers = (session_state or {}).get("helpers") or {}
-    return render_template(
-        "lab_vscode/connect.html",
-        reservation=reservation,
-        tunnels=tunnels_allowed(),
-        tunnel=helpers.get(HELPER) or state(reservation),
-        name=tunnel_name(reservation.id),
-        console_ready=(session_state or {}).get("console") == "ready",
-        action_form=ActionForm(),
-    )
-
-
 class LabVscodeService(BaseService):
     def __init__(self):
         super().__init__(LabTunnelRepository())
@@ -126,7 +108,7 @@ class LabVscodeService(BaseService):
     def open(self, reservation) -> None:
         """Its owner asks to open the session in VS Code (again, if it was:
         the agent starts the tunnel anew)."""
-        row = db.session.get(LabTunnel, reservation.id)
+        row = self.repository.get_by_id(reservation.id)
         if row is None:
             row = LabTunnel(reservation_id=reservation.id, asked_at=utcnow())
             db.session.add(row)
@@ -137,7 +119,7 @@ class LabVscodeService(BaseService):
     def close(self, reservation) -> None:
         """Its owner closes the tunnel: the agent stops it and takes it off
         their account."""
-        row = db.session.get(LabTunnel, reservation.id)
+        row = self.repository.get_by_id(reservation.id)
         if row is not None:
             db.session.delete(row)
             db.session.commit()

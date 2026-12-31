@@ -13,10 +13,10 @@ from splent_framework.blueprints.base_blueprint import create_blueprint
 from splent_framework.hooks.template_hooks import register_template_hook
 from splent_framework.services.service_locator import register_service
 
+from splent_io.splent_feature_lab_vscode.hooks import connect_card
 from splent_io.splent_feature_lab_vscode.services import (
     HELPER,
     LabVscodeService,
-    connect_card,
     record,
     state,
     wanted,
